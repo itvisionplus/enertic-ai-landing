@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode */
+    --background: 248 250 252; /* Slate 50 */
+    --surface: 255 255 255;    /* White */
+    --text-main: 15 23 42;     /* Slate 900 */
+    --text-muted: 100 116 139; /* Slate 500 */
+    --border: 226 232 240;     /* Slate 200 */
+    
+    --hero-pattern: radial-gradient(circle at center, #e2e8f0 0%, #f8fafc 100%);
+    --tech-grid: linear-gradient(to right, #e2e8f0 1px, transparent 1px), linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+  }
+
+  .dark {
+    /* Dark Mode */
+    --background: 15 23 42;    /* Slate 900 */
+    --surface: 30 41 59;       /* Slate 800 */
+    --text-main: 241 245 249;  /* Slate 100 */
+    --text-muted: 148 163 184; /* Slate 400 */
+    --border: 51 65 85;        /* Slate 700 */
+
+    --hero-pattern: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    --tech-grid: linear-gradient(to right, #1e293b 1px, transparent 1px), linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-main antialiased font-sans transition-colors duration-300;
+  }
+}
+
+.tech-grid-bg {
+  background-size: 40px 40px;
+  background-image: var(--tech-grid);
+}
+
